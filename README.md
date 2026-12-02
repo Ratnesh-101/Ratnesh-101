@@ -16,29 +16,24 @@
 
 <!-- ascii portrait (left) + streak/numbers card (right). both are
      840x880 so equal widths give equal heights.
+     410px each: side by side on desktop, stacked on phones.
      portrait: python scripts/prep_photo.py && python scripts/make_ascii_svg.py
      stats:    python scripts/render_stats_svg.py (same daily workflow) -->
 
 <h3><code>ratnesh@github ~ $ whoami</code></h3>
 
-<table>
-<tr>
-<td valign="top">
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./portrait-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./portrait-light.svg">
-  <img src="./portrait-dark.svg" width="420" alt="Ratnesh Singh — ASCII portrait" />
+  <img src="./portrait-dark.svg" width="410" alt="Ratnesh Singh — ASCII portrait" />
 </picture>
-</td>
-<td valign="top">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./stats-light.svg">
-  <img src="./stats-dark.svg" width="420" alt="Ratnesh Singh — GitHub streak, active days, contribution velocity" />
+  <img src="./stats-dark.svg" width="410" alt="Ratnesh Singh — GitHub streak, active days, contribution velocity" />
 </picture>
-</td>
-</tr>
-</table>
+</p>
 
 <br>
 <br>

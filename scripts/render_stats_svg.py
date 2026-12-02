@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Render the streak / numbers card from data/contributions.json (written daily by
-fetch_contributions.py) as a terminal-window SVG that sits beside avatar-ascii.svg.
+fetch_contributions.py) as a terminal-window SVG that sits beside the portrait SVG.
 
 The canvas is the same size as the portrait (840 x 880) so the two panels line
 up when the README shows them side by side at equal widths. Fonts are sized for
@@ -40,7 +40,7 @@ DEFAULT_LANGUAGES = [
     {"name": "Other", "percent": 2.5, "color": "#8b949e"},
 ]
 
-W, H = 840, 880                      # == avatar-ascii.svg canvas
+W, H = 840, 880                      # == portrait canvas
 PAD = 20
 TITLEBAR_H = 30
 COLS, ROWS = 2, 3
@@ -106,7 +106,8 @@ def render(theme):
         '@keyframes grow{to{transform:scaleY(1)}}'
         '.lb{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:growX 0.6s ease-out both}'
         '@keyframes growX{to{transform:scaleX(1)}}'
-        '@media (prefers-reduced-motion: reduce){.t,.b,.lb{opacity:1!important;transform:none!important;animation:none!important}}'
+        '@media (prefers-reduced-motion: reduce){.t,.b,.lb{opacity:1!important;transform:none!important;animation:none!important}'
+        '.n{display:none}.f{opacity:1!important}}'  # CSS alone does not stop the SMIL count-up
         '</style>',
         f'<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">'
         f'<stop offset="0" stop-color="{BG2}"/><stop offset="1" stop-color="{BG}"/></linearGradient></defs>',
@@ -143,7 +144,7 @@ def render(theme):
             if k < FRAMES:
                 anim += f'<set attributeName="opacity" to="0" begin="{t_off:.3f}s"/>'
             parts.append(
-                f'<text x="{x+22:.1f}" y="{num_y}" opacity="0" font-size="46" font-weight="700" fill="{accent}">'
+                f'<text class="{"f" if k == FRAMES else "n"}" x="{x+22:.1f}" y="{num_y}" opacity="0" font-size="46" font-weight="700" fill="{accent}">'
                 f'{fmt(v, value)}<tspan font-size="20" font-weight="400" fill="{MUTED}">{suffix}</tspan>'
                 f'{anim}</text>'
             )

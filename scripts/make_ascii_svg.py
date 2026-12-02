@@ -95,6 +95,9 @@ def render(theme):
         f'viewBox="0 0 {CANVAS_W} {CANVAS_H}" font-family="ui-monospace, SFMono-Regular, '
         f'Menlo, Consolas, monospace">'
     )
+    # reduced motion: show the finished art (CSS overrides the SMIL wipe and cursors)
+    parts.append('<style>@media (prefers-reduced-motion: reduce){g[clip-path]{clip-path:none}'
+                 '.sweep{display:none}.blink{opacity:1!important}}</style>')
     parts.append('<defs>'
                  f'<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">'
                  f'<stop offset="0" stop-color="{BG2}"/><stop offset="1" stop-color="{BG}"/>'
@@ -131,7 +134,7 @@ def render(theme):
         )
         parts.append(f'<g clip-path="url(#r{ry})">{text}</g>')
         parts.append(
-            f'<rect y="{row_y+1:.1f}" width="{CELL_W}" height="{CELL_H-2}" fill="{INK}" opacity="0">'
+            f'<rect class="sweep" y="{row_y+1:.1f}" width="{CELL_W}" height="{CELL_H-2}" fill="{INK}" opacity="0">'
             f'<animate attributeName="x" from="{PAD}" to="{PAD+ART_W}" begin="{delay:.3f}s" '
             f'dur="{ROW_DUR:.2f}s" fill="freeze"/>'
             f'<set attributeName="opacity" to="0.85" begin="{delay:.3f}s"/>'
@@ -145,7 +148,7 @@ def render(theme):
     parts.append(f'<text x="{PAD}" y="{status_y:.1f}" fill="{TITLE_TEXT}" font-size="13">'
                  f'ratnesh@github:~$ whoami <tspan fill="{INK}">Ratnesh Singh</tspan></text>')
     status_chars = len("ratnesh@github:~$ whoami Ratnesh Singh ")
-    parts.append(f'<rect x="{PAD + status_chars * 13 * 0.6:.1f}" y="{status_y-12:.1f}" width="8" height="14" fill="{INK}">'
+    parts.append(f'<rect class="blink" x="{PAD + status_chars * 13 * 0.6:.1f}" y="{status_y-12:.1f}" width="8" height="14" fill="{INK}">'
                  f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.51;1" '
                  f'dur="1s" repeatCount="indefinite"/></rect>')
 
