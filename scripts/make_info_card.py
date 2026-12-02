@@ -9,7 +9,7 @@ Features:
   - Staggered line-by-line fade and slide in animation
   - Neofetch ANSI color palette blocks
   - Supports STATIC=1 env var for frozen frame
-  - Width 980 x Height 748 (scales to 490 x 374 in README, matching avatar-ascii.svg)
+  - Width 980 x Height 748 (scales to 490 x 374 in README, matching the portrait SVG)
 """
 import html
 import json
