@@ -5,12 +5,16 @@
 
 <h3><code>ratnesh@github ~ $ ./contributions.sh</code></h3>
 
-<img src="./contrib-heatmap.svg" width="860" alt="Ratnesh's GitHub contribution calendar — auto-refreshed daily" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./contrib-heatmap-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./contrib-heatmap-light.svg">
+  <img src="./contrib-heatmap-dark.svg" width="860" alt="Ratnesh's GitHub contribution calendar — auto-refreshed daily" />
+</picture>
 
 <br>
 <br>
 
-<!-- ascii portrait (left) + streak/numbers card (right). both svgs are
+<!-- ascii portrait (left) + streak/numbers card (right). both are
      840x880 so equal widths give equal heights.
      portrait: python scripts/prep_photo.py && python scripts/make_ascii_svg.py
      stats:    python scripts/render_stats_svg.py (same daily workflow) -->
@@ -19,8 +23,20 @@
 
 <table>
 <tr>
-<td valign="top"><img src="./avatar-ascii.svg" width="420" alt="Ratnesh Singh — ASCII portrait" /></td>
-<td valign="top"><img src="./stats.svg" width="420" alt="Ratnesh Singh — GitHub streak, active days, contribution velocity" /></td>
+<td valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./portrait-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./portrait-light.svg">
+  <img src="./portrait-dark.svg" width="420" alt="Ratnesh Singh — ASCII portrait" />
+</picture>
+</td>
+<td valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./stats-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./stats-light.svg">
+  <img src="./stats-dark.svg" width="420" alt="Ratnesh Singh — GitHub streak, active days, contribution velocity" />
+</picture>
+</td>
 </tr>
 </table>
 
